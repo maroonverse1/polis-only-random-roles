@@ -14,10 +14,8 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '6.0.x'
-      - name: Restore Packages
-        run: dotnet restore FinalMod.csproj --ignore-failed-sources --source https://nuget.org --source https://bepinex.dev --source https://reactor.gg
       - name: Build DLL
-        run: dotnet build FinalMod.csproj -c Release --no-restore -clp:ErrorsOnly
+        run: dotnet build FinalMod.csproj -c Release -clp:ErrorsOnly
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
